@@ -1,6 +1,8 @@
 package com.yoonxjoon.api.domain.dto;
 
+import com.yoonxjoon.api.domain.model.Price;
 import java.math.BigDecimal;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -24,4 +26,6 @@ public class TaxCalculationRequest {
     private BigDecimal price;
 
     private String curUnitCd;
+
+    private List<Price> prices;
 }

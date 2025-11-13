@@ -1,6 +1,8 @@
 package com.yoonxjoon.api.mapper;
 
 import com.yoonxjoon.api.constant.CurUnitCd;
+import com.yoonxjoon.api.constant.RatioTypeCd;
+import com.yoonxjoon.api.domain.dto.ProductResponse;
 import com.yoonxjoon.api.domain.dto.TaxCalculationRequest;
 import com.yoonxjoon.api.domain.dto.TaxCalculationResponse;
 import com.yoonxjoon.api.domain.entity.ProductEntity;
@@ -53,10 +55,24 @@ public class TaxCalculatorMapper {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         return TaxCalculationResponse.builder()
-                .productId(product.getId())
-                .categoryId(product.getCategoryId())
                 .sumTax(totalTaxAmount.toString())
+                .customs(extractRatioValue(product, RatioTypeCd.CUSTOMS))
+                .vat(extractRatioValue(product, RatioTypeCd.VAT))
+                .spclSales(extractRatioValue(product, RatioTypeCd.SPCL_SALES))
+                .baseSales(extractRatioValue(product, RatioTypeCd.BASE_SALES))
+                .edu(extractRatioValue(product, RatioTypeCd.EDU))
+                .rural(extractRatioValue(product, RatioTypeCd.RURAL))
+                .liquor(extractRatioValue(product, RatioTypeCd.LIQUOR))
                 .build();
+    }
+
+    private String extractRatioValue(Product product, RatioTypeCd ratioType) {
+        return product.getRatios().stream()
+                .filter(obj -> obj.getRatioTypeCd().getValue().equals(ratioType.getValue()))
+                .findFirst() // Optional<Ratio> 반환
+                .map(Ratio::getAmount)
+                .map(Object::toString)
+                .orElse("0"); // 해당 비율을 찾지 못했다면 "0"을 기본값으로 사용
     }
 
     public TaxCalculationResponse toZeroDto(Product product) {
@@ -114,6 +130,14 @@ public class TaxCalculatorMapper {
         return Ratio.builder()
                 .ratioTypeCd(entityRatio.getRatioTypeCd())
                 .value(entityRatio.getValue())
+                .build();
+    }
+
+
+    public ProductResponse toDtoProduct(Product product) {
+        return ProductResponse.builder()
+                .name(product.getName())
+                .ratios(product.getRatios())
                 .build();
     }
 }

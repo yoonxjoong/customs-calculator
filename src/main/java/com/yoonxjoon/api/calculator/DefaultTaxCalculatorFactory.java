@@ -1,4 +1,4 @@
-package com.yoonxjoon.api.service;
+package com.yoonxjoon.api.calculator;
 
 import static com.yoonxjoon.api.constant.CalculatorType.CALCULATOR_CODE_1;
 import static com.yoonxjoon.api.constant.CalculatorType.CALCULATOR_CODE_2;

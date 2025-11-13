@@ -1,4 +1,4 @@
-package com.yoonxjoon.api.service;
+package com.yoonxjoon.api.calculator;
 
 import com.yoonxjoon.api.constant.RatioTypeCd;
 import com.yoonxjoon.api.domain.model.BasisAboveProduct;
