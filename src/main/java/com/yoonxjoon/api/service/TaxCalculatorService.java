@@ -1,5 +1,7 @@
 package com.yoonxjoon.api.service;
 
+import com.yoonxjoon.api.calculator.TaxCalculator;
+import com.yoonxjoon.api.calculator.TaxCalculatorFactory;
 import com.yoonxjoon.api.domain.dto.TaxCalculationRequest;
 import com.yoonxjoon.api.domain.dto.TaxCalculationResponse;
 import com.yoonxjoon.api.domain.entity.ProductEntity;
@@ -9,6 +11,7 @@ import com.yoonxjoon.api.domain.model.Ratio;
 import com.yoonxjoon.api.domain.model.TransFee;
 import com.yoonxjoon.api.domain.repository.ProductRepository;
 import com.yoonxjoon.api.mapper.TaxCalculatorMapper;
+import com.yoonxjoon.api.utils.ProductPreprocessor;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
@@ -40,12 +43,14 @@ public class TaxCalculatorService {
                 .orElseThrow(() -> new NoSuchElementException(
                         "Product not found with id: " + productFromRequest.getId()));
 
-        // Preprocessor를 사용해 데이터 가공
+        // 상품 가격 원화 / 달러 변경
         List<Price> pricesWithExRate = productPreprocessor.addExchangedPrices(
                 finalProduct.getPrices());
 
+        // 세율 퍼센트로 변경
         List<Ratio> ratios = productPreprocessor.addTaxRatio(finalProduct);
 
+        // 배송비 원화 / 달러 변경
         List<TransFee> transFees = productPreprocessor.addTransFee(
                 finalProduct.getTransFees()
         );
